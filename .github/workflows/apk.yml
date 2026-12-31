@@ -1,1 +1,19 @@
 
+name: APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: unzip -q Civic_Dash.zip
+      - run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-15" "build-tools;35.0.0" >/dev/null || true
+      - run: cd HRV_Dash-1.0.0 && bash build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: civic-dash-apk
+          path: HRV_Dash-1.0.0/build/HondaAppCenter_A1.apk
